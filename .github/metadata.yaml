@@ -2,4 +2,4 @@ description: "W3C Compositing and Blending Level 1 for Swift: Porter-Duff operat
 homepage: "https://rule.codes"
 readme:
   family: E
-layer: standards
+class: standard
