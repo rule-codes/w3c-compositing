@@ -2,7 +2,7 @@ public import W3C
 
 extension W3C.Compositing {
 
-    public enum Operator: String, Sendable, Hashable, CaseIterable {
+    @frozen public enum Operator: String, Sendable, Hashable, CaseIterable {
 
         case clear
 

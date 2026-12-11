@@ -2,7 +2,7 @@ public import W3C
 
 extension W3C.Compositing.Operator {
 
-    public struct Coefficients<Scalar: BinaryFloatingPoint> {
+    @frozen public struct Coefficients<Scalar: BinaryFloatingPoint> {
 
         public var source: Scalar
 

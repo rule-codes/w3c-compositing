@@ -1,12 +1,29 @@
 # w3c-compositing
 
-Use this package when you lay one colour over another as the W3C Compositing and Blending Level 1 specification says: the Porter-Duff operators that decide how much of the source and of the backdrop remain, and the blend modes that mix their colours where they overlap. Start from `W3C.Compositing.Premultiplied` or `W3C.Compositing.Straight`, a `W3C.Compositing.Color` of red, green and blue with an alpha, generic over a floating-point scalar, and call `composited(over:operator:blend:coverage:)`. `W3C.Compositing.Operator` gives the operators' coefficients and the alpha they make, and `W3C.Compositing.BlendMode` blends one channel or one colour. The package holds the arithmetic only: it knows no pixel layout, colour space or transfer function, and the CSS properties that name these modes are in w3c-css.
+Use this package when you lay one colour over another as the W3C Compositing and Blending Level 1 specification says: the Porter-Duff operators that decide how much of the source and of the backdrop remain, and the blend modes that mix their colours where they overlap.
 
-## Laws
+Class: standard.
 
-- `W3C.Compositing.Operator` has the specification's thirteen operators: `clear`, `copy`, `destination`, the source and destination forms of over, in, out and atop, `xor` and `lighter`. Its raw value is the specification's keyword, such as `source-over`. `coefficients(source:backdrop:)` gives the two factors Fa and Fb from the source's and the backdrop's alpha, and `alpha(source:backdrop:)` is αs × Fa + αb × Fb.
-- `W3C.Compositing.BlendMode` has the specification's sixteen modes, its raw value the CSS keyword, such as `color-dodge`. `normal` through `exclusion` are separable: `blend(backdrop:source:)` on one channel gives the specification's formula, clamped to 0…1. `hue`, `saturation`, `color` and `luminosity` are not separable: on one channel they give nil, and on a `Color` they use the specification's `luminosity` (0.3 red + 0.59 green + 0.11 blue), `saturation` (largest channel minus smallest) and `clipped()`. `isSeparable` says which kind a mode is.
-- `composited(over:operator:blend:coverage:)` multiplies the source's alpha by `coverage`, mixes the source colour with the blended colour by the backdrop's alpha, and then applies the operator's coefficients. With the defaults, `sourceOver`, `normal` and a coverage of 1, it is plain source-over.
-- `W3C.Compositing.Premultiplied(_:)` multiplies each channel by alpha. `W3C.Compositing.Straight(_:)` divides each channel by alpha, and gives black for an alpha of 0. `transparent` of either is black with an alpha of 0.
-- `W3C.Compositing.Premultiplied.interpolated(to:at:)` moves every channel and the alpha along a straight line, as CSS Color 4 interpolates colours that carry alpha.
-- Nothing is checked or clamped on the way in: a channel or alpha outside 0…1 is computed with as it is.
+## Products
+
+- `W3C Compositing` (library)
+
+## Platforms
+
+- macOS 27
+- iOS 27
+- tvOS 27
+- watchOS 27
+- visionOS 27
+
+## Interface
+
+### W3C_Compositing
+
+- `W3C.Compositing` (enum)
+- `W3C.Compositing.BlendMode` (enum)
+- `W3C.Compositing.Color` (struct)
+- `W3C.Compositing.Operator` (enum)
+- `W3C.Compositing.Operator.Coefficients` (struct)
+- `W3C.Compositing.Premultiplied` (struct)
+- `W3C.Compositing.Straight` (struct)

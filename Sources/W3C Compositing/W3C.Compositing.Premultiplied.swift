@@ -2,7 +2,7 @@ public import W3C
 
 extension W3C.Compositing {
 
-    public struct Premultiplied<Scalar: BinaryFloatingPoint> {
+    @frozen public struct Premultiplied<Scalar: BinaryFloatingPoint> {
 
         public var color: W3C.Compositing.Color<Scalar>
 
@@ -55,8 +55,6 @@ extension W3C.Compositing.Premultiplied {
         )
     }
 
-    /// The value `parameter` of the way from this one to `other`: every color component and the alpha move
-    /// along a straight line, as CSS Color 4 interpolates colors that carry alpha.
     @inlinable
     public func interpolated(to other: Self, at parameter: Scalar) -> Self {
         .init(

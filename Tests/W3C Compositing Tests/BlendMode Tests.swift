@@ -282,7 +282,7 @@ extension `BlendMode Tests` {
     struct `BlendMode - Performance` {
         @Test(.timeLimit(.minutes(1)))
         func `blend mode access 100K times`() {
-            (0..<100_000).forEach { i in
+            for i in 0..<100_000 {
                 let _ = (i % 2 == 0) ? W3C.Compositing.BlendMode.normal : W3C.Compositing.BlendMode.multiply
             }
         }
@@ -290,7 +290,7 @@ extension `BlendMode Tests` {
         @Test(.timeLimit(.minutes(1)))
         func `blend mode comparison 100K times`() {
             let mode1 = W3C.Compositing.BlendMode.multiply
-            (0..<100_000).forEach { i in
+            for i in 0..<100_000 {
                 let mode2 = (i % 2 == 0) ? W3C.Compositing.BlendMode.multiply : W3C.Compositing.BlendMode.screen
                 _ = mode1 == mode2
             }
@@ -298,7 +298,7 @@ extension `BlendMode Tests` {
 
         @Test(.timeLimit(.minutes(1)))
         func `raw value initialization 100K times`() {
-            (0..<100_000).forEach { i in
+            for i in 0..<100_000 {
                 let rawValue = (i % 2 == 0) ? "multiply" : "screen"
                 _ = W3C.Compositing.BlendMode(rawValue: rawValue)
             }

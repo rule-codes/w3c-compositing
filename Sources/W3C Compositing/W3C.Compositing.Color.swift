@@ -2,7 +2,7 @@ public import W3C
 
 extension W3C.Compositing {
 
-    public struct Color<Scalar: BinaryFloatingPoint> {
+    @frozen public struct Color<Scalar: BinaryFloatingPoint> {
 
         public var red: Scalar
 

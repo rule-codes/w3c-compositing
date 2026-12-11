@@ -594,7 +594,7 @@ extension `Compositing Tests` {
         @Test
         func `Two equal values give that value at every parameter`() {
             Tests.pixels.map(Premultiplied.init).forEach { pixel in
-                [-1, 0, 0.1, 1 / 3, 0.9, 1, 7].forEach { parameter in
+                for parameter: Double in [-1, 0, 0.1, 1 / 3, 0.9, 1, 7] {
                     #expect(pixel.interpolated(to: pixel, at: parameter) == pixel)
                 }
             }
