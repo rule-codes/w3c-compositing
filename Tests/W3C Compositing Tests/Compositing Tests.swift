@@ -601,3 +601,21 @@ extension `Compositing Tests` {
         }
     }
 }
+
+extension `Compositing Tests`.`Simple alpha compositing` {
+    @Test
+    func `Transparent is black with an alpha of zero, premultiplied and straight`() {
+        #expect(Tests.Premultiplied.transparent == Tests.Premultiplied(color: .black, alpha: 0))
+        #expect(Tests.Straight.transparent == Tests.Straight(color: .black, alpha: 0))
+    }
+
+    @Test
+    func `Channels and alphas outside zero to one are computed with as they are`() {
+        let straight = Tests.Straight(color: .init(red: 2, green: -0.5, blue: 0.5), alpha: 1.5)
+        #expect(Tests.Premultiplied(straight) == Tests.Premultiplied(color: .init(red: 3, green: -0.75, blue: 0.75), alpha: 1.5))
+        let source = Tests.Premultiplied(color: .init(red: 2, green: -1, blue: 0.5), alpha: 2)
+        let backdrop = Tests.Premultiplied(color: .init(red: 0.5, green: 0.5, blue: 0.5), alpha: 0.5)
+        let result = source.composited(over: backdrop)
+        #expect(result == Tests.Premultiplied(color: .init(red: 1.5, green: -1.5, blue: 0), alpha: 1.5))
+    }
+}
