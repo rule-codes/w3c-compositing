@@ -12,9 +12,14 @@ extension W3C.Compositing.BlendMode {
 
     @inlinable
     public func blend<Scalar: BinaryFloatingPoint>(backdrop: Scalar, source: Scalar) -> Scalar? {
+        isSeparable ? separable(backdrop: backdrop, source: source) : nil
+    }
+
+    @inlinable
+    func separable<Scalar: BinaryFloatingPoint>(backdrop: Scalar, source: Scalar) -> Scalar {
         let result: Scalar
         switch self {
-        case .normal:
+        case .normal, .hue, .saturation, .color, .luminosity:
             result = source
 
         case .multiply:
@@ -73,9 +78,6 @@ extension W3C.Compositing.BlendMode {
 
         case .exclusion:
             result = backdrop + source - 2 * backdrop * source
-
-        case .hue, .saturation, .color, .luminosity:
-            return nil
         }
         return Self.clamped(result)
     }
@@ -100,7 +102,7 @@ extension W3C.Compositing.BlendMode {
             result = backdrop.luminosity(source.luminosity)
 
         default:
-            return backdrop.combined(with: source) { blend(backdrop: $0, source: $1) ?? $1 }
+            return backdrop.combined(with: source) { separable(backdrop: $0, source: $1) }
         }
         return result.map { Self.clamped($0) }
     }

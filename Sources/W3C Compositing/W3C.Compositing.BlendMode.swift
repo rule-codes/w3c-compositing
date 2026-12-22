@@ -1,7 +1,7 @@
 public import W3C
 
 extension W3C.Compositing {
-    @frozen public enum BlendMode: String, Sendable, Hashable {
+    @frozen public enum BlendMode: String, Hashable {
 
         case normal
 
