@@ -80,7 +80,7 @@ extension W3C.Compositing.Color {
             color = color.map { luminosity + (($0 - luminosity) * luminosity) / (luminosity - lowest) }
         }
         if highest > 1 {
-            color = color.map { luminosity + (($0 - luminosity) * (1 - luminosity)) / (highest - luminosity) }
+            color = color.map { luminosity + (($0 - luminosity) * (1.0 - luminosity)) / (highest - luminosity) }
         }
         return color
     }

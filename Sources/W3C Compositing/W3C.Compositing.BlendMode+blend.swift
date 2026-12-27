@@ -44,7 +44,7 @@ extension W3C.Compositing.BlendMode {
                 } else if source == 1 {
                     1
                 } else {
-                    min(1, backdrop / (1 - source))
+                    min(1, backdrop / (1.0 - source))
                 }
 
         case .colorBurn:
@@ -54,7 +54,7 @@ extension W3C.Compositing.BlendMode {
                 } else if source == 0 {
                     0
                 } else {
-                    1 - min(1, (1 - backdrop) / source)
+                    1.0 - min(1, (1.0 - backdrop) / source)
                 }
 
         case .hardLight:
@@ -62,22 +62,22 @@ extension W3C.Compositing.BlendMode {
 
         case .softLight:
             if source <= 0.5 {
-                result = backdrop - (1 - 2 * source) * backdrop * (1 - backdrop)
+                result = backdrop - (1.0 - 2.0 * source) * backdrop * (1.0 - backdrop)
             } else {
                 let lightened =
                     if backdrop <= 0.25 {
-                        ((16 * backdrop - 12) * backdrop + 4) * backdrop
+                        ((16.0 * backdrop - 12.0) * backdrop + 4.0) * backdrop
                     } else {
                         backdrop.squareRoot()
                     }
-                result = backdrop + (2 * source - 1) * (lightened - backdrop)
+                result = backdrop + (2.0 * source - 1.0) * (lightened - backdrop)
             }
 
         case .difference:
-            result = abs(backdrop - source)
+            result = (backdrop - source).magnitude
 
         case .exclusion:
-            result = backdrop + source - 2 * backdrop * source
+            result = backdrop + source - 2.0 * backdrop * source
         }
         return Self.clamped(result)
     }
@@ -117,15 +117,15 @@ extension W3C.Compositing.BlendMode {
     ) -> W3C.Compositing.Color<Scalar> {
         guard self != .normal else { return source }
         let blended = blend(backdrop: backdrop.color, source: source)
-        return source.combined(with: blended) { (1 - backdrop.alpha) * $0 + backdrop.alpha * $1 }
+        return source.combined(with: blended) { (1.0 - backdrop.alpha) * $0 + backdrop.alpha * $1 }
     }
 
     @inlinable
     static func hardLight<Scalar: BinaryFloatingPoint>(backdrop: Scalar, source: Scalar) -> Scalar {
         if source <= 0.5 {
-            backdrop * (2 * source)
+            backdrop * (2.0 * source)
         } else {
-            backdrop + (2 * source - 1) - backdrop * (2 * source - 1)
+            backdrop + (2.0 * source - 1.0) - backdrop * (2.0 * source - 1.0)
         }
     }
 
