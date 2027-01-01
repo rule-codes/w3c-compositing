@@ -15,7 +15,8 @@ let package = Package(
         .library(name: "W3C Compositing", targets: ["W3C Compositing"])
     ],
     dependencies: [
-        .package(url: "https://github.com/rule-codes/w3c-publications", branch: "main")
+        .package(url: "https://github.com/rule-codes/w3c-publications", branch: "main"),
+        .package(url: "https://github.com/rule-codes/standard-library-extensions", branch: "main"),
     ],
     targets: [
         .target(
@@ -27,7 +28,8 @@ let package = Package(
         .testTarget(
             name: "W3C Compositing Tests",
             dependencies: [
-                .target(name: "W3C Compositing")
+                .target(name: "W3C Compositing"),
+                .product(name: "Standard Library Extensions Test Support", package: "standard-library-extensions"),
             ]
         ),
     ],

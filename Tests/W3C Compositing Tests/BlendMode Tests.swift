@@ -1,3 +1,4 @@
+import Standard_Library_Extensions_Test_Support
 import Testing
 
 @testable import W3C_Compositing
@@ -280,14 +281,14 @@ extension `BlendMode Tests` {
 extension `BlendMode Tests` {
     @Suite(.serialized)
     struct `BlendMode - Performance` {
-        @Test(.timeLimit(.minutes(1)))
+        @Test(.hang)
         func `blend mode access 100K times`() {
             for i in 0..<100_000 {
                 let _ = (i % 2 == 0) ? W3C.Compositing.BlendMode.normal : W3C.Compositing.BlendMode.multiply
             }
         }
 
-        @Test(.timeLimit(.minutes(1)))
+        @Test(.hang)
         func `blend mode comparison 100K times`() {
             let mode1 = W3C.Compositing.BlendMode.multiply
             for i in 0..<100_000 {
@@ -296,7 +297,7 @@ extension `BlendMode Tests` {
             }
         }
 
-        @Test(.timeLimit(.minutes(1)))
+        @Test(.hang)
         func `raw value initialization 100K times`() {
             for i in 0..<100_000 {
                 let rawValue = (i % 2 == 0) ? "multiply" : "screen"
@@ -304,7 +305,7 @@ extension `BlendMode Tests` {
             }
         }
 
-        @Test(.timeLimit(.minutes(1)))
+        @Test(.hang)
         func `blend mode description 100K times`() {
             let mode = W3C.Compositing.BlendMode.multiply
             for _ in 0..<100_000 {
@@ -312,7 +313,7 @@ extension `BlendMode Tests` {
             }
         }
 
-        @Test(.timeLimit(.minutes(1)))
+        @Test(.hang)
         func `blend mode set operations 10K times`() {
             for _ in 0..<10_000 {
                 var modes: Set<W3C.Compositing.BlendMode> = []
