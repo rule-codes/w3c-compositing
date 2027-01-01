@@ -279,7 +279,7 @@ extension `BlendMode Tests` {
 }
 
 extension `BlendMode Tests` {
-    @Suite(.serialized)
+    @Suite
     struct `BlendMode - Performance` {
         @Test(.hang)
         func `blend mode access 100K times`() {
